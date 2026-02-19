@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — 2K16</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #222222;
+      --accent: #c8f04a;
+      --accent-dim: rgba(200,240,74,0.12);
+      --text: #f0f0f0;
+      --muted: #666;
+      --input-bg: #161616;
+      --error: #ff5c5c;
+      --success: #4af0a0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    /* ── LEFT PANEL ── */
+    .panel-left {
+      position: relative;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .panel-left::before {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(200,240,74,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .panel-left::after {
+      content: 'JOIN';
+      position: absolute;
+      top: -20px; left: -10px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 18vw, 220px);
+      color: rgba(255,255,255,0.025);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--accent);
+    }
+
+    .hero-text {
+      z-index: 1;
+    }
+
+    .hero-text h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 7vw, 88px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+
+    .hero-text h1 span { color: var(--accent); }
+
+    .hero-text p {
+      margin-top: 20px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 340px;
+      line-height: 1.7;
+    }
+
+    .perks { z-index: 1; display: flex; flex-direction: column; gap: 14px; }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .perk-icon {
+      width: 32px; height: 32px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200,240,74,0.2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .panel-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      background: var(--bg);
+      overflow-y: auto;
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 420px;
+      animation: slideUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-card h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      letter-spacing: 3px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-card .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .form-card .subtitle a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .field { margin-bottom: 18px; position: relative; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      border-radius: 6px;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    input::placeholder { color: #333; }
+
+    .field-icon {
+      position: absolute;
+      right: 14px;
+      bottom: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 15px;
+      user-select: none;
+      transition: color 0.2s;
+    }
+    .field-icon:hover { color: var(--accent); }
+
+    /* Password strength */
+    .strength-bar {
+      display: flex;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .strength-seg {
+      flex: 1;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+
+    .strength-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+      letter-spacing: 1px;
+    }
+
+    /* Terms */
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .terms input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin-top: 2px;
+    }
+
+    .terms label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0;
+      line-height: 1.6;
+      cursor: pointer;
+    }
+
+    .terms label a { color: var(--accent); text-decoration: none; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      background: var(--accent);
+      color: #0a0a0a;
+      border: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: transform 0.15s, opacity 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .already {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .already a { color: var(--accent); text-decoration: none; }
+
+    .error-msg {
+      display: none;
+      background: rgba(255,92,92,0.1);
+      border: 1px solid rgba(255,92,92,0.3);
+      color: var(--error);
+      font-size: 13px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .success-msg {
+      display: none;
+      background: rgba(74,240,160,0.1);
+      border: 1px solid rgba(74,240,160,0.3);
+      color: var(--success);
+      font-size: 13px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      body { grid-template-columns: 1fr; }
+      .panel-left { display: none; }
+      .panel-right { padding: 32px 20px; align-items: flex-start; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LEFT PANEL -->
+<div class="panel-left">
+  <div class="logo">2K16</div>
+  <div class="hero-text">
+    <h1>CREATE<br>YOUR<br><span>ACCOUNT.</span></h1>
+    <p>Join the community and unlock everything 2K16 has to offer.</p>
+  </div>
+  <div class="perks">
+    <div class="perk">
+      <div class="perk-icon">⚡</div>
+      Instant access to all features
+    </div>
+    <div class="perk">
+      <div class="perk-icon">🔒</div>
+      Your data is always secure
+    </div>
+    <div class="perk">
+      <div class="perk-icon">🎯</div>
+      Personalized experience
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="panel-right">
+  <div class="form-card">
+    <h2>SIGN UP</h2>
+    <p class="subtitle">Already have an account? <a href="login.html">Sign in →</a></p>
+
+    <div class="error-msg"   id="errorMsg"></div>
+    <div class="success-msg" id="successMsg">🎉 Account created! Redirecting to login...</div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" placeholder="John" />
+      </div>
+      <div class="field">
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" placeholder="Doe" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="@john_doe" />
+    </div>
+
+    <div class="field">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="you@example.com" />
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Min. 8 characters" oninput="checkStrength(this.value)" />
+      <span class="field-icon" id="togglePwd" title="Show password">👁</span>
+      <div class="strength-bar">
+        <div class="strength-seg" id="s1"></div>
+        <div class="strength-seg" id="s2"></div>
+        <div class="strength-seg" id="s3"></div>
+        <div class="strength-seg" id="s4"></div>
+      </div>
+      <div class="strength-label" id="strengthLabel"></div>
+    </div>
+
+    <div class="field">
+      <label for="confirmPwd">Confirm Password</label>
+      <input type="password" id="confirmPwd" placeholder="••••••••" />
+      <span class="field-icon" id="toggleConfirm" title="Show password">👁</span>
+    </div>
+
+    <div class="terms">
+      <input type="checkbox" id="termsCheck" />
+      <label for="termsCheck">
+        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+      </label>
+    </div>
+
+    <button class="btn-primary" onclick="handleRegister()">CREATE ACCOUNT</button>
+
+    <p class="already">Already a member? <a href="login.html">Sign in</a></p>
+  </div>
+</div>
+
+<script>
+  // ── Toggle password visibility ──
+  function makeToggle(toggleId, inputId) {
+    const toggle = document.getElementById(toggleId);
+    const input  = document.getElementById(inputId);
+    toggle.addEventListener('click', () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggle.textContent = show ? '🙈' : '👁';
+    });
+  }
+  makeToggle('togglePwd', 'password');
+  makeToggle('toggleConfirm', 'confirmPwd');
+
+  // ── Password strength ──
+  function checkStrength(val) {
+    let score = 0;
+    if (val.length >= 8)                  score++;
+    if (/[A-Z]/.test(val))               score++;
+    if (/[0-9]/.test(val))               score++;
+    if (/[^A-Za-z0-9]/.test(val))        score++;
+
+    const colors  = ['#ff5c5c','#ffa94d','#ffd43b','#c8f04a'];
+    const labels  = ['Weak','Fair','Good','Strong'];
+    const segs    = ['s1','s2','s3','s4'];
+
+    segs.forEach((id, i) => {
+      document.getElementById(id).style.background = i < score ? colors[score - 1] : '#222';
+    });
+
+    const lbl = document.getElementById('strengthLabel');
+    lbl.textContent = val.length ? labels[score - 1] || '' : '';
+    lbl.style.color = score > 0 ? colors[score - 1] : '#666';
+  }
+
+  // ── Registration handler ──
+  function handleRegister() {
+    const firstName  = document.getElementById('firstName').value.trim();
+    const lastName   = document.getElementById('lastName').value.trim();
+    const username   = document.getElementById('username').value.trim();
+    const email      = document.getElementById('email').value.trim();
+    const password   = document.getElementById('password').value;
+    const confirmPwd = document.getElementById('confirmPwd').value;
+    const terms      = document.getElementById('termsCheck').checked;
+
+    const errorMsg   = document.getElementById('errorMsg');
+    const successMsg = document.getElementById('successMsg');
+    errorMsg.style.display   = 'none';
+    successMsg.style.display = 'none';
+
+    function showError(msg) {
+      errorMsg.textContent   = msg;
+      errorMsg.style.display = 'block';
+    }
+
+    if (!firstName || !lastName || !username || !email || !password || !confirmPwd) {
+      return showError('Please fill in all fields.');
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) return showError('Please enter a valid email address.');
+
+    if (password.length < 8) return showError('Password must be at least 8 characters.');
+
+    if (password !== confirmPwd) return showError('Passwords do not match.');
+
+    if (!terms) return showError('You must accept the Terms of Service to continue.');
+
+    // ✅ Replace this block with your real registration logic / API call
+    console.log('Registering:', { firstName, lastName, username, email });
+    successMsg.style.display = 'block';
+    setTimeout(() => window.location.href = 'login.html', 2500);
+  }
+</script>
+</body>
+</html>
